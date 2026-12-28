@@ -4,7 +4,7 @@
 // One line = one tap in the game. "NAME: words" is speech (names are listed in web/text.si.js), anything else is narration.
 // The English meaning is in the comment above each line.
 //
-// Tags on a line:   #bg:place  #cast:who,who  #mood:who=face  #day:1  #title:words  #money  #phone / #phoneoff  #photo  #toy:name  #show:goods to light up on the counter
+// Tags on a line:   #bg:place  #cast:who,who  #mood:who=face  #day:1  #title:words  #money  #phone / #phoneoff  #photo  #toy:name  #show:goods being talked about  #put:goods now on the counter
 // Tags on a choice: #sub:small print  #art:picture  #pt:hidden score 0-2  #key:name for the answer page
 
 // Names the player can change on the first screen. {player}, {friend} and {village} put them in a line.
@@ -58,19 +58,19 @@ UNKNOWN: අපේ කතාව පටන් ගන්නේ ඔය කවරෙ
 // Mama, I want to earn money by selling lanterns. What do you have here?
 YOU: මාමේ, මට කූඩු විකුණලා සල්ලි හොයන්න ඕනේ. මෙතන මොනවද තියෙන්නේ?
 // <player>, you have three choices. Listen carefully.
-SIRIPALA: {player}, ඔයාට තෝරන්න දේවල් තුනක් තියෙනවා. හොඳට අහගන්න.
+SIRIPALA: {player}, ඔයාට තෝරන්න දේවල් තුනක් තියෙනවා. හොඳට අහගන්න. #mood:siripala=explain
 // One: two small packs. One pack is Rs. 360. You can make 4 lanterns from one. You have to make them yourself.
-SIRIPALA: එක: පොඩි පැකට් දෙකක්. පැකට් එකක් රු. 360යි. එකකින් කූඩු 4ක් හදන්න පුළුවන්. හදන්න ඕනේ ඔයාමයි. #show:pack
+SIRIPALA: එක: පොඩි පැකට් දෙකක්. පැකට් එකක් රු. 360යි. එකකින් කූඩු 4ක් හදන්න පුළුවන්. හදන්න ඕනේ ඔයාමයි. #show:pack #mood:siripala=explain
 // Two: one big pack. Rs. 800. You can make 10 lanterns from it. You have to make these yourself too.
-SIRIPALA: දෙක: ලොකු පැකට් එකක්. රු. 800යි. ඒකෙන් කූඩු 10ක් හදන්න පුළුවන්. ඒවත් හදන්න ඕනේ ඔයාමයි. #show:bigpack
+SIRIPALA: දෙක: ලොකු පැකට් එකක්. රු. 800යි. ඒකෙන් කූඩු 10ක් හදන්න පුළුවන්. ඒවත් හදන්න ඕනේ ඔයාමයි. #show:bigpack #mood:siripala=explain
 // Making lanterns out of paper? What is this, 1995?
-SHEHAN: කඩදාසිවලින් කූඩු හදනවා? මේ මොකක්ද, 1995 ද? #mood:shehan=grin
+SHEHAN: කඩදාසිවලින් කූඩු හදනවා? මේ මොකක්ද, 1995 ද? #mood:shehan=grin #mood:siripala=neutral
 // Three: eight of my plastic lanterns. Already made. You only have to sell them.
-SHEHAN: තුන: මගේ ප්ලාස්ටික් කූඩු 8ක්. ඒවා හදලා ඉවරයි. ඔයාට තියෙන්නේ විකුණන්න විතරයි. #show:plastic #mood:shehan=grin
+SHEHAN: තුන: මගේ ප්ලාස්ටික් කූඩු 8ක්. ඒවා හදලා ඉවරයි. ඔයාට තියෙන්නේ විකුණන්න විතරයි. #show:plastic #mood:shehan=lanterns
 // One is Rs. 150. But <player>, twenty percent off, only for you.
-SHEHAN: එකක් රු. 150යි. ඒත් {player}, ඔයාට විතරක් 20%ක් අඩුයි. #show:plastic #mood:shehan=grin
+SHEHAN: එකක් රු. 150යි. ඒත් {player}, ඔයාට විතරක් 20%ක් අඩුයි. #show:plastic #mood:shehan=lanterns
 // Siripala Mama says nothing more. He watches you.
-සිරිපාල මාමා තව මුකුත් කියන්නේ නෑ. ඔයා දිහා බලන් ඉන්නවා. #mood:shehan=neutral
+සිරිපාල මාමා තව මුකුත් කියන්නේ නෑ. ඔයා දිහා බලන් ඉන්නවා. #mood:shehan=neutral #put:plastic
 // Which one of the three do you take?
 තුනෙන් මොකක්ද ගන්නේ? #toy:packs
 // Two small packs. One is Rs. 360 / one pack makes 4 lanterns

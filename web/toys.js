@@ -2,7 +2,7 @@
 import { t } from './text.si.js';
 import { el, art } from './game.js';
 
-// Where each kind of goods stands on the counter. Shehan's plastic lanterns appear when he talks about them.
+// Where each kind of goods stands on the counter. Shehan's plastic lanterns come later, when he puts them there.
 export const goodsAt = { pack: 'things/shop-packs', bigpack: 'things/shop-bigpack', plastic: 'things/shop-plastic' };
 
 export const toys = {
