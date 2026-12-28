@@ -53,4 +53,4 @@ Each change to the main branch is tested and put online by `.github/workflows/pa
 
 ## The player's own names
 
-After the first screen the player can change their name, a friend's name and their village, or just tap on. `asks` in `web/text.si.js` lists the questions and the ready-made names, and each one is a `VAR` in the story file. To ask for something else, add a `VAR`, use it in a line as `{thing}`, and add it to `asks`. Never join a Sinhala ending to a name; `npm test` checks this. The names are saved only on the phone.
+After the first screen the player can type their name, a friend's name and their village. A box left empty uses the name shown in grey. `asks` in `web/text.si.js` lists the questions and the grey hints, and each one is a `VAR` in the story file. To ask for something else, add a `VAR`, use it in a line as `{thing}`, and add it to `asks`. Never join a Sinhala ending to a name; `npm test` checks this. The names are saved only on the phone.

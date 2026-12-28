@@ -2,6 +2,9 @@
 import { t } from './text.si.js';
 import { el, art } from './game.js';
 
+// Where each kind of goods stands on the counter. Shehan's plastic lanterns come later, when he puts them there.
+export const goodsAt = { pack: 'things/shop-packs', bigpack: 'things/shop-bigpack', plastic: 'things/shop-plastic' };
+
 export const toys = {
   // Pull the drawer open, then open the envelope inside.
   drawer({ panel, stage, say, done }) {
@@ -16,7 +19,7 @@ export const toys = {
 
   // Look at the goods on the counter, work out the price, then buy one.
   packs({ panel, calc, stage, question, goods, setMood, pick }) {
-    const layer = { pack: 'things/shop-packs', bigpack: 'things/shop-bigpack' }, img = a => stage.querySelector(`[data-layer="${layer[a]}"]`); let chosen = null;
+    const layer = goodsAt, img = a => stage.querySelector(`[data-layer="${layer[a]}"]`); let chosen = null;
     const about = el('p', { id: 'about', textContent: '' }), buy = el('button', { className: 'go', textContent: t.buy, disabled: true, onclick: () => pick(chosen) });
     const cards = goods.map(g => el('button', { ariaPressed: 'false', onclick: () => {
       chosen = g; cards.forEach((c, i) => { c.ariaPressed = String(goods[i] === g); }); about.textContent = g.sub; buy.disabled = false;
