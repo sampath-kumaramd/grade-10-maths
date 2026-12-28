@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<title>රුපියල් දාහේ කතාව</title>
+<meta name="claude:search" content="A Sinhala story game for a phone. The player picks a character, reads short lines, opens a drawer to find Rs. 1,000 and chooses what to buy in a bookshop to make Vesak lanterns. Bright 3D cartoon pictures, a money counter, a calculator and an answer page with the working.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3a2a9e">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" data-screen="title">
+  <div id="stage" aria-hidden="true"></div>
+  <header id="hud"><span id="day" hidden></span><span id="money" hidden><b id="cash"></b><i><u id="bar"></u></i><small id="goal"></small></span></header>
+  <div id="card" aria-hidden="true"></div>
+  <section id="phone" hidden aria-live="polite"><div id="caller"></div><div id="chat"></div></section>
+  <section id="say" hidden><div id="name"></div><p id="words" aria-live="polite"></p><button id="next"><span aria-hidden="true"></span></button></section>
+  <section id="panel" hidden></section>
+  <section id="calc" hidden></section>
+</main>
+<script src="vendor/ink.js"></script>
+<script type="module" src="game.js"></script>
+</body>
+</html>

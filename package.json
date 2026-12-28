@@ -1,0 +1,16 @@
+{
+  "name": "grade-10-maths",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node scripts/build.js && node test/story.js",
+    "start": "node scripts/build.js && http-server web -c-1 -p 8080"
+  },
+  "devDependencies": {
+    "@fontsource/gemunu-libre": "6.0.0",
+    "@fontsource/noto-sans-sinhala": "6.0.0",
+    "http-server": "14.1.1",
+    "inkjs": "2.4.1"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+# made by "npm run build"
+web/vendor/
+web/fonts/
+web/chapters/
+# made by the drawing scripts
+art/v/
+__pycache__/

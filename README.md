@@ -1,1 +1,36 @@
 # grade-10-maths
+
+A story game in Sinhala that hides Grade 10 maths inside a life in Sri Lanka. This version has the opening and the bookshop from Chapter 1.
+
+## Play it
+
+```
+npm install
+npm start        # then open http://localhost:8080
+npm test         # plays every path; checks the money, pictures and sums
+```
+
+## What is where
+
+| To change | Edit |
+| --- | --- |
+| The story and its Sinhala | `story/chapter1.ink` (English meaning above each line) |
+| Buttons, names and the answer page | `web/text.si.js` |
+| What is in each place | `web/places.js` |
+| A picture | replace its file in `web/art` (same name; people and places are 780 x 1520, people have a see-through background) |
+| Things to touch: drawer, goods, calculator | `web/toys.js` |
+| Colours and layout | `web/style.css` |
+
+`npm run build` makes `web/chapters`, `web/vendor` and `web/fonts`. They are not kept in Git.
+
+## Drawing the pictures again
+
+The people and places are shaped in code with Blender's Python module (it needs Python 3.11), then `art/toon.py` turns them into flat 2D cartoon art with drawn outlines.
+
+```
+python3.11 -m venv art/v && art/v/bin/pip install -r art/requirements.txt
+art/v/bin/python art/draw.py                      # every picture
+art/v/bin/python art/draw.py people/shehan-grin   # one picture
+```
+
+This writes over the files in `web/art`, so don't run it for a picture that an artist has replaced.

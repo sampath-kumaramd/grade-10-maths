@@ -1,0 +1,6 @@
+bpy==4.5.17
+OpenEXR
+numpy
+pillow
+scikit-image
+scipy
