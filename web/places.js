@@ -5,7 +5,7 @@ export const places = {
   bedroom: ['places/bedroom', '@you-bed', 'places/bedroom-front'],
   kitchen: ['places/kitchen', '@amma', '@thaththa', 'places/kitchen-front'],
   drawer:  ['places/drawer-closed', 'places/drawer-open'],
-  shop:    ['places/shop', '@siripala', 'places/shop-front', 'things/shop-packs', 'things/shop-bigpack', 'things/lantern-a', 'things/lantern-b', 'things/lantern-c', '@shehan'],
+  shop:    ['places/shop', '@siripala', 'places/shop-front', 'things/shop-packs', 'things/shop-bigpack', 'things/lantern-a', 'things/lantern-b', 'things/lantern-c', '@shehan', 'things/shop-plastic'],
 };
 // Who the player can be. Add 'girl' when her pictures match the new style: girl-happy and the three girl-bed ones.
 export const players = ['boy'];

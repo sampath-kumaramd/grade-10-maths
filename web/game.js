@@ -33,6 +33,7 @@ function drawPlace() {
       if (swings[layer]) { im.className = 'hang'; im.style.setProperty('--x', swings[layer][0] + '%'); }
     }
   }
+  if (view.bg === 'shop') s.lastChild.hidden = !view.plastic;
   if (view.bg === 'drawer') s.lastChild.hidden = view.money === false;
   s.classList.remove('enter'); void s.offsetWidth; s.classList.add('enter');
 }
@@ -99,6 +100,7 @@ function show(text, tags, isNew) {
     $('words').replaceChildren(...words.split(' ').flatMap((w, i) => [Object.assign(el('span', { textContent: w }), { style: `animation-delay:${i * 45}ms` }), ' ']));
     const box = who && $('stage').querySelector(`[data-who=${who.toLowerCase()}]`); if (box) { box.classList.remove('talk'); void box.offsetWidth; box.classList.add('talk'); }
   }
+  if (view.bg === 'shop' && has('show') === 'plastic') { view.plastic = true; $('stage').querySelector(`[data-layer="${goodsAt.plastic}"]`).hidden = false; }
   if (view.bg === 'shop' && (has('show') || !picked)) for (const [name, layer] of Object.entries(goodsAt)) { // light up what is being talked about
     const i = $('stage').querySelector(`[data-layer="${layer}"]`); i.classList.toggle('dim', !!has('show') && has('show') !== name); i.classList.toggle('pop', has('show') === name);
   }

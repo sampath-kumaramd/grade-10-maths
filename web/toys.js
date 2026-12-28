@@ -2,8 +2,8 @@
 import { t } from './text.si.js';
 import { el, art } from './game.js';
 
-// Where each kind of goods stands on the counter. Shehan's plastic lanterns are in his hand.
-export const goodsAt = { pack: 'things/shop-packs', bigpack: 'things/shop-bigpack' };
+// Where each kind of goods stands on the counter. Shehan's plastic lanterns appear when he talks about them.
+export const goodsAt = { pack: 'things/shop-packs', bigpack: 'things/shop-bigpack', plastic: 'things/shop-plastic' };
 
 export const toys = {
   // Pull the drawer open, then open the envelope inside.

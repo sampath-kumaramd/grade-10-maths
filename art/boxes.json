@@ -31,7 +31,8 @@
  "lantern-c": {"folder": "things", "size": [780, 1520], "box": [442, 0, 538, 405], "how": "hang"},
  "note": {"folder": "things", "size": [480, 480], "box": [18, 120, 460, 359], "how": "thing"},
  "pack": {"folder": "things", "size": [480, 480], "box": [72, 126, 406, 355], "how": "thing", "also": ["shop-packs"]},
- "plastic": {"folder": "things", "size": [480, 480], "box": [47, 50, 462, 460], "how": "thing"},
+ "plastic": {"folder": "things", "size": [480, 480], "box": [47, 50, 462, 460], "how": "thing", "also": ["shop-plastic"]},
  "shop-bigpack": {"folder": "things", "size": [780, 1520], "box": [610, 905, 768, 1097], "how": "thing"},
- "shop-packs": {"folder": "things", "size": [780, 1520], "box": [422, 966, 608, 1098], "how": "thing"}
+ "shop-packs": {"folder": "things", "size": [780, 1520], "box": [422, 966, 608, 1098], "how": "thing"},
+ "shop-plastic": {"folder": "things", "size": [780, 1520], "box": [215, 735, 435, 1085], "how": "thing"}
 }
