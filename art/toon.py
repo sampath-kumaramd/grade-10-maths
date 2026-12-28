@@ -10,12 +10,14 @@ TONES = {         # shadow tint, light tint, gradient at the bottom
  'day': ((.74, .58, .78), (1.03, 1.01, .97), None), 'night': ((.44, .40, .74), (.80, .80, 1.0), None), 'kitchen': ((.56, .38, .52), (1.02, .90, .74), None), 'studio': ((.76, .60, .76), (1.02, 1.0, .97), None)}
 SUN = {'day': (-.55, -.62, .62), 'night': (.35, -.75, .45), 'kitchen': (-.15, -.55, .85), 'studio': (-.55, -.62, .62)}
 
-def toon(path, w, h, transparent=False, width=5.2, light='day', crop=None, line=1.0, ss=2, spp=3, glow=(), **_):
+def toon(path, w, h, transparent=False, width=5.2, light='day', crop=None, line=1.0, ss=2, spp=3, glow=(), over=1, **_):
+    # over: 1.5 shows half as much again around the stage, for people who stand partly off screen
+    ow = w; w, h = int(w * over), int(h * over)
     sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.samples = spp; sc.cycles.use_denoising = False; sc.cycles.use_adaptive_sampling = False; sc.cycles.max_bounces = 0; sc.cycles.pixel_filter_type = 'BOX'; sc.cycles.filter_width = .5
     W, H = w * ss, h * ss; sc.render.resolution_x, sc.render.resolution_y = W, H; sc.render.film_transparent = True
     wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[1].default_value = 0
     cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); bpy.context.collection.objects.link(cam); sc.camera = cam
-    cam.data.sensor_fit = 'HORIZONTAL'; cam.data.lens = 85; d = 85 / 36 * width; cam.location = (0, -d, .5); cam.rotation_euler = (math.radians(90) - math.atan2(.5, d), 0, 0)
+    cam.data.sensor_fit = 'HORIZONTAL'; cam.data.lens = 85 / over; d = 85 / 36 * width; cam.location = (0, -d, .5); cam.rotation_euler = (math.radians(90) - math.atan2(.5, d), 0, 0)
     l = bpy.data.lights.new('s', 'SUN'); l.energy = math.pi; l.angle = 0; o = bpy.data.objects.new('s', l); bpy.context.collection.objects.link(o); L = Vector(SUN[light]).normalized(); o.rotation_euler = L.to_track_quat('Z', 'Y').to_euler()
     vl = sc.view_layers[0]; vl.use_pass_diffuse_color = vl.use_pass_diffuse_direct = vl.use_pass_normal = vl.use_pass_z = vl.use_pass_object_index = vl.use_pass_material_index = True
     for i, m in enumerate(bpy.data.materials):
@@ -49,7 +51,7 @@ def toon(path, w, h, transparent=False, width=5.2, light='day', crop=None, line=
     dz = nd.maximum_filter(Z, 3) - nd.minimum_filter(Z, 3); e2 = (dz > .10 + .012 * Z) & ~nd.binary_dilation(soft, iterations=2)
     gn = sum((nd.maximum_filter(N[..., i], 3) - nd.minimum_filter(N[..., i], 3)) for i in range(3)); e3 = (gn > .85) & ~nd.binary_dilation(soft, iterations=2)
     out = nd.binary_dilation(al > .5, iterations=1) ^ nd.binary_erosion(al > .5, iterations=1); near = nd.minimum_filter(Z, 5)
-    def ink(e, r): r = max(1, r * ss * line * w / 780); q = int(math.ceil(r)); y, x = np.ogrid[-q:q + 1, -q:q + 1]; return nd.binary_dilation(e, (x * x + y * y) <= r * r)
+    def ink(e, r): r = max(1, r * ss * line * ow / 780); q = int(math.ceil(r)); y, x = np.ogrid[-q:q + 1, -q:q + 1]; return nd.binary_dilation(e, (x * x + y * y) <= r * r)
     far = near > d + 1.6
     I = ink((e1 | e2 | out) & ~far, 1.55) | ink((e1 | e2) & far, .8) | ink(e3 & ~e1, .75)
     I = nd.gaussian_filter(I.astype(np.float32), .55 * ss)[..., None]

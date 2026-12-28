@@ -34,3 +34,13 @@ art/v/bin/python art/draw.py people/shehan-grin   # one picture
 ```
 
 This writes over the files in `web/art`, so don't run it for a picture that an artist has replaced.
+
+## Using pictures from Gemini or an artist
+
+Name each new picture after the one it replaces, such as `shehan-grin.png`, and put them in one folder. Any size works.
+
+```
+art/v/bin/python art/fit.py that-folder
+```
+
+This trims each picture, puts it where the old one stood, and saves it in `web/art`. People need a see-through or plain background. A replaced person stops blinking until a matching `-blink` picture is added.

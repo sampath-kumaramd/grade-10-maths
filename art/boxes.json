@@ -1,0 +1,498 @@
+{
+"amma-worried": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+39,
+511,
+395,
+1415
+],
+"how": "person"
+},
+"boy-bed-grin": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+25,
+401,
+755,
+1499
+],
+"how": "person"
+},
+"boy-bed-neutral": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+25,
+401,
+755,
+1499
+],
+"how": "person"
+},
+"boy-bed-surprised": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+25,
+401,
+755,
+1499
+],
+"how": "person"
+},
+"boy-happy": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+52,
+613,
+400,
+1472
+],
+"how": "person"
+},
+"girl-bed-grin": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+25,
+401,
+755,
+1499
+],
+"how": "person"
+},
+"girl-bed-neutral": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+25,
+401,
+755,
+1499
+],
+"how": "person"
+},
+"girl-bed-surprised": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+25,
+401,
+755,
+1499
+],
+"how": "person"
+},
+"girl-happy": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+360,
+646,
+786,
+1487
+],
+"how": "person"
+},
+"shehan-grin": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+-106,
+365,
+467,
+1543
+],
+"how": "person"
+},
+"shehan-neutral": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+-106,
+365,
+467,
+1543
+],
+"how": "person"
+},
+"shehan-sad": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+-106,
+365,
+467,
+1543
+],
+"how": "person"
+},
+"siripala-happy": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+368,
+505,
+785,
+1313
+],
+"how": "person"
+},
+"siripala-neutral": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+368,
+505,
+785,
+1313
+],
+"how": "person"
+},
+"thaththa-happy": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+370,
+488,
+761,
+1406
+],
+"how": "person"
+},
+"thaththa-worried": {
+"folder": "people",
+"size": [
+780,
+1520
+],
+"box": [
+370,
+488,
+761,
+1406
+],
+"how": "person"
+},
+"bedroom-front": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+0,
+1188,
+780,
+1520
+],
+"how": "front"
+},
+"bedroom": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+0,
+0,
+780,
+1520
+],
+"how": "scene"
+},
+"drawer-closed": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+0,
+0,
+780,
+1520
+],
+"how": "scene"
+},
+"drawer-open": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+0,
+0,
+780,
+1520
+],
+"how": "scene"
+},
+"kitchen-front": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+0,
+1146,
+780,
+1520
+],
+"how": "front"
+},
+"kitchen": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+0,
+0,
+780,
+1520
+],
+"how": "scene"
+},
+"shop-front": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+100,
+1041,
+780,
+1520
+],
+"how": "front"
+},
+"shop": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+0,
+0,
+780,
+1520
+],
+"how": "scene"
+},
+"title": {
+"folder": "places",
+"size": [
+780,
+1520
+],
+"box": [
+0,
+0,
+780,
+1520
+],
+"how": "scene"
+},
+"bigpack": {
+"folder": "things",
+"size": [
+480,
+480
+],
+"box": [
+94,
+60,
+386,
+420
+],
+"how": "thing",
+"also": [
+"shop-bigpack"
+]
+},
+"envelope": {
+"folder": "things",
+"size": [
+480,
+480
+],
+"box": [
+35,
+98,
+446,
+381
+],
+"how": "thing"
+},
+"lantern-a": {
+"folder": "things",
+"size": [
+780,
+1520
+],
+"box": [
+54,
+0,
+248,
+451
+],
+"how": "thing"
+},
+"lantern-b": {
+"folder": "things",
+"size": [
+780,
+1520
+],
+"box": [
+329,
+0,
+481,
+385
+],
+"how": "thing"
+},
+"lantern-c": {
+"folder": "things",
+"size": [
+780,
+1520
+],
+"box": [
+531,
+0,
+767,
+481
+],
+"how": "thing"
+},
+"note": {
+"folder": "things",
+"size": [
+480,
+480
+],
+"box": [
+18,
+120,
+460,
+359
+],
+"how": "thing"
+},
+"pack": {
+"folder": "things",
+"size": [
+480,
+480
+],
+"box": [
+72,
+126,
+406,
+355
+],
+"how": "thing",
+"also": [
+"shop-packs"
+]
+},
+"plastic": {
+"folder": "things",
+"size": [
+480,
+480
+],
+"box": [
+47,
+50,
+462,
+460
+],
+"how": "thing"
+},
+"shop-bigpack": {
+"folder": "things",
+"size": [
+780,
+1520
+],
+"box": [
+610,
+905,
+768,
+1097
+],
+"how": "thing"
+},
+"shop-packs": {
+"folder": "things",
+"size": [
+780,
+1520
+],
+"box": [
+422,
+966,
+608,
+1098
+],
+"how": "thing"
+}
+}
