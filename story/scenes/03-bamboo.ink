@@ -21,7 +21,7 @@ FRIEND: එයා දැන් ලයින් එකේ ඉන්නවා. ක
 // Hello! How many can you give me? Tell me exactly. I'll tell my guests that number.
 NIZAM: හලෝ! කූඩු කීයක් දෙන්න පුළුවන්ද? හරියටම කියන්න. මම අමුත්තන්ට කියන්නේ ඒ ගාණ.
 // Behind the house there are 8 strips of bamboo left from the fence. Each one is 3.5 metres. Free!
-ගේ පිටිපස්සේ වැටෙන් ඉතුරු වුණු උණ පතුරු 8ක් තියෙනවා. එකක් මීටර් 3.5යි. නිකම්ම! #show:bamboo
+ගේ පිටිපස්සේ වැටෙන් ඉතුරු වුණු උණ පතුරු 8ක් තියෙනවා. එකක් මීටර් 3.5යි. ඒවා හම්බෙන්නේ නිකම්ම! #show:bamboo
 // Wait, look before you say it. One lantern needs 6 squares. One square needs 4 sticks. One stick is 25 centimetres.
 THARSHINI: ඉන්න, කියන්න කලින් බලමු. එක කූඩුවකට කොටු 6ක් ඕනේ. එක කොටුවකට කෝටු 4යි. කෝටුවක් සෙන්ටිමීටර් 25යි. #show:bamboo
 // Say too many and you break a promise. Say too few and you lose money.
