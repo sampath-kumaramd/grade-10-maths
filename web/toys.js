@@ -1,9 +1,9 @@
 // The things a player can touch. Each toy gets what it needs and says when it is finished.
 import { t } from './text.si.js';
-import { el, art } from './game.js';
+import { el, art, cardArt } from './game.js';
 
-// Where each kind of goods stands on the counter. Shehan's plastic lanterns come later, when he puts them there.
-export const goodsAt = { pack: 'things/shop-packs', bigpack: 'things/shop-bigpack', plastic: 'things/shop-plastic' };
+// A card shows a picture, a few big words such as a price, or the words on the picture. A place on a card shows its middle part.
+export const face = c => c.art ? el('span', { className: 'face' }, el('img', { src: art(cardArt(c.art)), alt: '' }), ...(c.big ? [el('b', { textContent: c.big })] : [])) : el('b', { className: 'bigword', textContent: c.big });
 
 export const toys = {
   // Pull the drawer open, then open the envelope inside.
@@ -17,17 +17,18 @@ export const toys = {
     };
   },
 
-  // Look at the goods on the counter, work out the price, then buy one.
-  packs({ panel, calc, stage, question, goods, setMood, pick }) {
-    const layer = goodsAt, img = a => stage.querySelector(`[data-layer="${layer[a]}"]`); let chosen = null;
-    const about = el('p', { id: 'about', textContent: '' }), buy = el('button', { className: 'go', textContent: t.buy, disabled: true, onclick: () => pick(chosen) });
-    const cards = goods.map(g => el('button', { ariaPressed: 'false', onclick: () => {
-      chosen = g; cards.forEach((c, i) => { c.ariaPressed = String(goods[i] === g); }); about.textContent = g.sub; buy.disabled = false;
-      for (const a in layer) { const i = img(a); i.classList.toggle('dim', a !== g.art); i.classList.remove('pop'); void i.offsetWidth; if (a === g.art) i.classList.add('pop'); }
-      setMood('shehan', g.art === 'plastic' ? 'grin' : 'sad');
-    } }, el('img', { src: art('things/' + g.art), alt: '' }), g.text));
+  // Two to four cards. Tap one to read its small print, work it out, then take it.
+  cards({ panel, calc, stage, question, ok, cards, goods, setMood, pick }) {
+    let chosen = null;
+    const about = el('p', { id: 'about', textContent: '' }), take = el('button', { className: 'go', textContent: ok ?? t.ok, disabled: true, onclick: () => pick(chosen) });
+    const buttons = cards.map(c => el('button', { ariaPressed: 'false', onclick: () => {
+      chosen = c; buttons.forEach((b, i) => { b.ariaPressed = String(cards[i] === c); }); about.textContent = c.sub; take.disabled = false;
+      if (cards.some(x => x.art in goods)) for (const name in goods) { const i = stage.querySelector(`[data-layer="${goods[name]}"]`); i.classList.toggle('dim', name !== c.art); i.classList.remove('pop'); void i.offsetWidth; if (name === c.art) i.classList.add('pop'); }
+      if (c.face) setMood(...c.face.split('='));
+    } }, face(c), c.text));
     const sum = el('button', { className: 'icon', ariaLabel: t.calc, onclick: () => calculator(calc) }); sum.innerHTML = '<svg width="32" height="36" viewBox="0 0 32 36" fill="#8c2412"><path d="M5 0h22a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z"/><path fill="#ffe9b5" d="M5 5h22v8H5zM5 17h5v5H5zM13.500 17h5v5h-5zM22 17h5v5h-5zM5 26h5v5H5zM13.500 26h5v5h-5z"/><path fill="#ff5b9b" d="M22 26h5v5h-5z"/></svg>';
-    panel.className = ''; panel.replaceChildren(el('h2', { textContent: question }), el('div', { className: 'goods' }, ...cards), about, el('div', { className: 'row' }, sum, buy)); panel.hidden = false;
+    panel.className = ''; panel.replaceChildren(el('h2', { textContent: question }), el('div', { className: 'goods n' + cards.length }, ...buttons), about, el('div', { className: 'row' }, sum, take)); panel.hidden = false;
+    for (const b of buttons) for (let s = 15; s > 11.5 && b.scrollWidth > b.clientWidth; s -= .5) b.style.fontSize = s + 'px'; // a long word on a small phone
     // lift the picture so the counter stays above the panel, but never push the faces under the boxes at the top
     const s = stage.getBoundingClientRect(), hidden = s.top + s.height * .73 - panel.getBoundingClientRect().top, room = s.top + s.height * .243 - 82, lift = Math.min(hidden, room); if (lift > 0) stage.style.translate = `-50% calc(-50% - ${lift}px)`;
   },

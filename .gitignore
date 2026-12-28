@@ -6,3 +6,5 @@ web/chapters/
 # made by the drawing scripts
 art/v/
 __pycache__/
+# made by "npm run play"
+test/screens/
