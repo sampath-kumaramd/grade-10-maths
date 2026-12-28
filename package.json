@@ -5,12 +5,17 @@
   "scripts": {
     "build": "node scripts/build.js",
     "test": "node scripts/build.js && node test/story.js",
-    "start": "node scripts/build.js && http-server web -c-1 -p 8080"
+    "start": "node scripts/build.js && http-server web -c-1 -p 8080",
+    "play": "node scripts/build.js && node test/play.js",
+    "pictures": "node scripts/build.js && node scripts/pictures.js",
+    "scene": "node scripts/scene.js",
+    "name": "node scripts/build.js && node scripts/name.js"
   },
   "devDependencies": {
     "@fontsource/gemunu-libre": "6.0.0",
     "@fontsource/noto-sans-sinhala": "6.0.0",
     "http-server": "14.1.1",
-    "inkjs": "2.4.1"
+    "inkjs": "2.4.1",
+    "playwright-core": "^1.63.0"
   }
 }

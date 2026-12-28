@@ -1,6 +1,6 @@
 # grade-10-maths
 
-A story game in Sinhala that hides Grade 10 maths inside a life in Sri Lanka. This version has the opening and the bookshop from Chapter 1.
+A story game in Sinhala that hides Grade 10 maths inside a life in Sri Lanka. This version has all of Chapter 1: ten days, seven choices and three endings.
 
 ## Play it
 
@@ -8,13 +8,16 @@ A story game in Sinhala that hides Grade 10 maths inside a life in Sri Lanka. Th
 npm install
 npm start        # then open http://localhost:8080
 npm test         # plays every path; checks the money, pictures and sums
+npm run play     # a browser plays it to the end on two phone sizes
 ```
 
 ## What is where
 
 | To change | Edit |
 | --- | --- |
-| The story and its Sinhala | `story/chapter1.ink` (English meaning above each line) |
+| The story and its Sinhala | `story/scenes`, one file per scene (English meaning above each line) |
+| Add a scene | see [story/README.md](story/README.md) |
+| The name of the game | `npm run name "new name"` changes it everywhere and draws `web/share.jpg` again |
 | Buttons, names and the answer page | `web/text.si.js` |
 | What is in each place | `web/places.js` |
 | A picture | replace its file in `web/art` (same name; people and places are 780 x 1520, people have a see-through background) |
@@ -43,9 +46,11 @@ Name each new picture after the one it replaces, such as `shehan-grin.png`, and 
 art/v/bin/python art/fit.py that-folder
 ```
 
+To send several things in one picture, name it with plus signs, left to right and then the next row, such as `bamboo+board+tin+longbook+kadala+app.png`. Leave clear gaps between them.
+
 This trims each picture, puts it where the old one stood, and saves it in `web/art`. People need a see-through or plain background. A replaced person stops blinking until a matching `-blink` picture is added.
 
-The pictures now in the game were made in Gemini by the project owner and placed with this tool, so `art/draw.py` would draw over them. Only the blurry photo and the girl are still drawn by it. She is hidden until her new pictures arrive: add `'girl'` to `players` in `web/places.js`. Shehan's neutral face is a copy of his grin until its own picture arrives.
+Most pictures in the game were made in Gemini by the project owner, so `art/draw.py` would draw over them. These are stand-ins until new pictures arrive: Tharshini, Nangi, Uncle Nizam, Mrs. Perera, the van man, happy Amma, Thaththa with the key, the yard and its three-wheeler, the junction, the lake, the veranda, and the bamboo, board, tin, long book, kadala, app and van. Shehan's neutral face is a copy of his grin. The girl is hidden until her pictures match: add `'girl'` to `players` in `web/places.js`.
 
 ## Putting it online
 
