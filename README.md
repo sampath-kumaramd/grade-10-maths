@@ -44,3 +44,5 @@ art/v/bin/python art/fit.py that-folder
 ```
 
 This trims each picture, puts it where the old one stood, and saves it in `web/art`. People need a see-through or plain background. A replaced person stops blinking until a matching `-blink` picture is added.
+
+The pictures now in the game were made in Gemini by the project owner and placed with this tool, so `art/draw.py` would draw over them. Only the blurry photo and the girl are still drawn by it. She is hidden until her new pictures arrive: add `'girl'` to `players` in `web/places.js`. Shehan's neutral face is a copy of his grin until its own picture arrives.

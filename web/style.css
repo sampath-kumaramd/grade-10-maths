@@ -10,6 +10,7 @@ button:focus-visible{outline:4px solid #2f8cff;outline-offset:3px}
 /* pictures: one 390 x 760 stage that always covers the screen */
 #stage{position:absolute;left:50%;top:50%;width:max(100%,100dvh*390/760);aspect-ratio:390/760;translate:-50% -50%;transition:translate .5s cubic-bezier(.3,1.3,.5,1);z-index:-1}
 #stage img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage .alone{translate:22.5% 0}
 #stage .who{position:absolute;inset:0;transform-origin:50% 90%;animation:breathe 3.4s ease-in-out infinite;pointer-events:none}
 #stage .who:nth-child(3n){animation-delay:-1.3s}
 #stage .who.talk{animation:talk .42s ease-in-out 3}
@@ -83,7 +84,7 @@ h1,h2{font-family:var(--title);line-height:1.15;text-align:center;color:var(--de
 #calc button{height:48px;border-radius:13px;background:#fff;font:700 24px/1 var(--title)}#calc .op{background:var(--gold)}#calc .eq{background:var(--hot);color:#fff}#calc .x{background:#7f86c9;color:#fff;font-size:18px;grid-column:span 2}
 .touch{position:absolute;left:50%;translate:-50% 0;bottom:calc(34px + env(safe-area-inset-bottom));width:auto;padding:8px 30px}
 .drawerzone{position:absolute;inset:18% 4% 24%}
-.fly{position:absolute;left:50%;top:40%;width:58%;translate:-50% -50%;animation:float 2.4s ease-in-out infinite,fade .4s}
+.fly{position:absolute;left:50%;top:59%;width:58%;translate:-50% -50%;animation:float 2.4s ease-in-out infinite,fade .4s}
 .fly.note{animation:note 1.1s cubic-bezier(.3,1.4,.5,1) both}.fly.up{animation:away .6s ease-in forwards}
 @keyframes float{50%{transform:translateY(-10px) rotate(2deg)}}
 @keyframes note{from{transform:translateY(60px) scale(.3) rotate(-30deg);opacity:0}}
@@ -91,7 +92,7 @@ h1,h2{font-family:var(--title);line-height:1.15;text-align:center;color:var(--de
 
 /* first screen */
 #panel.start{inset:0;background:none;box-shadow:none;padding:0}
-.start h1{position:absolute;inset:calc(26% + 0px) 8px auto;font-size:min(58px,14.5vw,7.6dvh);color:#fff;-webkit-text-stroke:9px #8a1550;paint-order:stroke fill;text-shadow:0 7px 0 #5c0b38}
+.start h1{position:absolute;inset:17% 8px auto;font-size:min(58px,14.5vw,7.6dvh);color:#fff;-webkit-text-stroke:9px #8a1550;paint-order:stroke fill;text-shadow:0 7px 0 #5c0b38}
 .start .foot{position:absolute;inset:auto 0 0;padding:26px 16px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#2a0f3fd9 40%);display:grid;grid-template-columns:1fr 1fr;gap:12px;color:#fff;text-align:center}
 .start .foot p,.start .foot .all{grid-column:1/-1}.start .foot p{font:700 27px/1.3 var(--title)}
 .pick{position:absolute;top:40%;bottom:150px;width:50%}

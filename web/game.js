@@ -1,5 +1,5 @@
 // The game: reads the story one line at a time and shows it. It knows nothing about Chapter 1 itself.
-import { places, usual, swings } from './places.js';
+import { places, players, usual, swings } from './places.js';
 import { names, t } from './text.si.js';
 import { toys } from './toys.js';
 import { endPage } from './end.js';
@@ -14,7 +14,7 @@ let story, version, chapter, player, view, busy = false, undoState = null, picke
 const fresh = () => ({ bg: '', cast: [], moods: {}, day: 0, money: false, phone: false, chat: [], cash: 1000 });
 
 // ---------- saving on this phone ----------
-const load = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s?.version === version ? s : null; } catch { return null; } };
+const load = () => { try { const s = JSON.parse(localStorage.getItem(SAVE)); return s?.version === version && players.includes(s.player) ? s : null; } catch { return null; } };
 const save = () => { try { localStorage.setItem(SAVE, JSON.stringify({ version, player, view, picked, undoState, ink: story.state.ToJson() })); } catch { /* private window: play on without saving */ } };
 const forget = () => { try { localStorage.removeItem(SAVE); } catch { /* nothing saved */ } };
 
@@ -129,11 +129,12 @@ function begin(who) { player = who; story = new inkjs.Story(chapter); view = fre
 function open() { $('panel').hidden = true; $('panel').className = ''; $('hud').hidden = false; }
 function resume(s) { ({ player, view, picked, undoState } = s); story = new inkjs.Story(chapter); story.state.LoadJson(s.ink); open(); if (!story.canContinue && !story.currentChoices.length) { drawPlace(); finish(); } else show(lineNow(), tagsOf(story.currentTags), false); }
 function title() {
-  view = { bg: 'title', cast: [], moods: {} }; drawPlace(); $('stage').append(el('img', { src: art('people/boy-happy'), alt: '' }), el('img', { src: art('people/girl-happy'), alt: '' }));
+  view = { bg: 'title', cast: [], moods: {} }; drawPlace(); $('stage').append(...players.map(who => el('img', { src: art(`people/${who}-happy`), alt: '', className: players.length === 1 ? 'alone' : '' })));
   $('hud').hidden = $('say').hidden = $('phone').hidden = true; $('game').dataset.screen = 'title'; const s = load(), p = $('panel'); p.hidden = false; p.className = 'start';
   const pick = (who, side) => { const b = el('button', { className: 'pick', ariaLabel: t[who], onclick: () => begin(who), tabIndex: -1 }); b.style[side] = 0; return b; };
-  p.replaceChildren(el('h1', { textContent: t.game }), pick('boy', 'left'), pick('girl', 'right'), el('div', { className: 'foot' },
-    ...(s ? [el('button', { className: 'go all', textContent: t.resume, onclick: () => resume(s) })] : [el('p', { textContent: t.who })]),
-    el('button', { className: 'go b', textContent: t.boy, onclick: () => begin('boy') }), el('button', { className: 'go b', textContent: t.girl, onclick: () => begin('girl') })));
+  const many = players.length > 1;
+  p.replaceChildren(el('h1', { textContent: t.game }), ...(many ? [pick('boy', 'left'), pick('girl', 'right')] : []), el('div', { className: 'foot' },
+    ...(s ? [el('button', { className: 'go all', textContent: t.resume, onclick: () => resume(s) })] : many ? [el('p', { textContent: t.who })] : []),
+    ...players.map(who => el('button', { className: many ? 'go b' : s ? 'go b all' : 'go all', textContent: many ? t[who] : s ? t.again : t.start, onclick: () => begin(who) }))));
 }
 const data = await (await fetch('chapters/chapter1.json')).json(); version = data.version; chapter = data.story; title(); preload();

@@ -3,7 +3,7 @@ export const names = {
   UNKNOWN: 'නොදන්න නම්බරයක්', YOU: 'ඔයා', AMMA: 'අම්මා', THATHTHA: 'තාත්තා', SHEHAN: 'ෂෙහාන්', SIRIPALA: 'සිරිපාල මාමා',
 };
 export const t = {
-  game: 'රුපියල් දාහේ කතාව', who: 'ඔයා කවුද?', boy: 'මල්ලි', girl: 'නංගි', resume: 'නැවතුණු තැනින් යමු', next: 'ඊළඟට',
+  game: 'රුපියල් දාහේ කතාව', who: 'ඔයා කවුද?', boy: 'මල්ලි', girl: 'නංගි', start: 'පටන් ගමු', resume: 'නැවතුණු තැනින් යමු', next: 'ඊළඟට',
   rs: n => 'රු. ' + n.toLocaleString('en-US'), day: n => n + ' වෙනි දවස', goal: 'ඕනේ',
   openDrawer: 'ලාච්චුව අරින්න', openEnvelope: 'කවරය අරින්න',
   buy: 'මේක ගන්නවා', calc: 'ගණකය', close: 'වහන්න', now: 'දැන්',
