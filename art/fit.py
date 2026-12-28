@@ -6,7 +6,7 @@ Name each picture after the one it replaces, such as shehan-grin.png or shop.png
 puts it where the old one stood, and saves it in web/art. It names any picture whose background isn't see-through."""
 import sys, os, json
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 HERE = os.path.dirname(os.path.abspath(__file__)); ART = os.environ.get('ART_OUT', os.path.join(HERE, '..', 'web', 'art'))
 BOX = json.load(open(os.path.join(HERE, 'boxes.json')))  # name: folder, canvas size, box on the canvas, how to fit
@@ -24,10 +24,14 @@ def cut_out(im):
 def place(im, size, box, how):
     W, H = size; x0, y0, x1, y1 = box; bw, bh = x1 - x0, y1 - y0
     if how != 'scene': im = im.crop(im.getchannel('A').point(lambda v: 255 * (v > 20)).getbbox())
-    rw, rh = bw / im.width, bh / im.height; s = {'scene': max(rw, rh), 'front': max(rw, rh), 'person': rh, 'thing': min(rw, rh)}[how]
+    rw, rh = bw / im.width, bh / im.height; s = {'scene': max(rw, rh), 'front': max(rw, rh), 'person': rh, 'thing': min(rw, rh), 'hang': rw}[how]
     im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
-    x = round((x0 + x1 - im.width) / 2); y = {'scene': round((y0 + y1 - im.height) / 2), 'front': y0, 'person': y0, 'thing': y1 - im.height}[how]
-    out = Image.new('RGBA', (W, H)); out.paste(im, (x, y)); return out
+    x = round((x0 + x1 - im.width) / 2); y = {'scene': round((y0 + y1 - im.height) / 2), 'front': y0, 'person': y0, 'thing': y1 - im.height, 'hang': y1 - im.height}[how]
+    out = Image.new('RGBA', (W, H)); out.paste(im, (x, y))
+    if how == 'hang' and y > 0: # make the string longer, up to the top of the picture
+        solid = np.asarray(im)[2:12, :, 3].astype(float).sum(0); sx = x + float((solid * np.arange(im.width)).sum() / max(solid.sum(), 1))
+        ImageDraw.Draw(out).line([(sx, 0), (sx, y + 4)], fill=(92, 62, 40, 255), width=2)
+    return out
 
 def main(folder):
     bad = []; done = []

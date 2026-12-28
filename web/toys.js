@@ -25,8 +25,8 @@ export const toys = {
     } }, el('img', { src: art('things/' + g.art), alt: '' }), g.text));
     const sum = el('button', { className: 'icon', ariaLabel: t.calc, onclick: () => calculator(calc) }); sum.innerHTML = '<svg width="32" height="36" viewBox="0 0 32 36" fill="#8c2412"><path d="M5 0h22a5 5 0 0 1 5 5v26a5 5 0 0 1-5 5H5a5 5 0 0 1-5-5V5a5 5 0 0 1 5-5Z"/><path fill="#ffe9b5" d="M5 5h22v8H5zM5 17h5v5H5zM13.500 17h5v5h-5zM22 17h5v5h-5zM5 26h5v5H5zM13.500 26h5v5h-5z"/><path fill="#ff5b9b" d="M22 26h5v5h-5z"/></svg>';
     panel.className = ''; panel.replaceChildren(el('h2', { textContent: question }), el('div', { className: 'goods' }, ...cards), about, el('div', { className: 'row' }, sum, buy)); panel.hidden = false;
-    // lift the picture so the counter stays above the panel; on a very short screen the faces matter more
-    const s = stage.getBoundingClientRect(), hidden = s.top + s.height * .73 - panel.getBoundingClientRect().top; if (hidden > 0) stage.style.translate = `-50% calc(-50% - ${hidden > s.height * .16 ? s.height * .08 : hidden}px)`;
+    // lift the picture so the counter stays above the panel, but never push the faces under the boxes at the top
+    const s = stage.getBoundingClientRect(), hidden = s.top + s.height * .73 - panel.getBoundingClientRect().top, room = s.top + s.height * .243 - 82, lift = Math.min(hidden, room); if (lift > 0) stage.style.translate = `-50% calc(-50% - ${lift}px)`;
   },
 };
 

@@ -40,8 +40,8 @@ UNKNOWN: {friend} නිදි. කුස්සියට යන්න. හෙම
 AMMA: තව රු. 4,500ක් අඩුයි.
 // The instalment is due the morning after Vesak. If we miss this one too, they take the three-wheeler.
 THATHTHA: වාරිකේ ගෙවන්න ඕනේ වෙසක් එකට පහුවදා උදේ. මේ පාරත් බැරි වුණොත්, ත්‍රීවීල් එක අරන් යනවා.
-// I always said I needed more exercise.
-THATHTHA: මම කොහොමත් කිව්වනේ, මට ව්‍යායාම මදි කියලා. #mood:thaththa=happy
+// Without it, how do I go on hires? How do we live?
+THATHTHA: ඒක නැති වුණොත් මම හයර් යන්නේ කොහොමද? අපි ජීවත් වෙන්නේ කොහොමද?
 // You come back to your room. There is something in this drawer.
 ඔයා ආපහු කාමරේට එනවා. මේ ලාච්චුවේ මොනවා හරි තියෙන්න ඕනේ. #bg:drawer #cast: #toy:drawer
 // The money Achchi gave you for New Year: Rs. 1,000. Vesak is in ten days.
