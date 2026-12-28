@@ -1,5 +1,5 @@
 // The game: reads the story one line at a time and shows it. It knows nothing about Chapter 1 itself.
-import { places, players, usual, swings } from './places.js';
+import { places, players, usual, faces, swings } from './places.js';
 import { names, t } from './text.si.js';
 import { toys } from './toys.js';
 import { endPage } from './end.js';
@@ -42,7 +42,13 @@ function setFace(box) {
 }
 export const setMood = (who, m) => { view.moods[who] = m; const b = $('stage').querySelector(`[data-who=${who}]`); if (b) setFace(b); };
 if (!calm) setInterval(() => { const all = document.querySelectorAll('.who'), b = all[Math.random() * all.length | 0]; if (b) { b.classList.add('shut'); setTimeout(() => b.classList.remove('shut'), 130); } }, 1300);
-function preload() { for (const layers of Object.values(places)) for (const l of layers) if (l[0] !== '@') new Image().src = art(l); }
+async function preload() { // the first screen first, then the rest in story order, a few at a time
+  await Promise.all([...$('stage').querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  const list = Object.values(places).flat().flatMap(l => l[0] !== '@' ? [l] : faces[l.slice(1)].flatMap(m => (l === '@you-bed' ? players.map(p => p + '-bed') : [l.slice(1)]).map(w => `people/${w}-${m}`)));
+  list.push('things/photo', 'things/envelope', 'things/note', 'things/pack', 'things/bigpack', 'things/plastic');
+  const one = async () => { while (list.length) { const i = new Image(); i.src = art(list.shift()); await i.decode().catch(() => {}); } };
+  for (let n = 0; n < 4; n++) one();
+}
 
 // touch a lantern and it swings
 $('game').addEventListener('pointerdown', e => {
