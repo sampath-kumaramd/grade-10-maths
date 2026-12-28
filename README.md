@@ -46,3 +46,7 @@ art/v/bin/python art/fit.py that-folder
 This trims each picture, puts it where the old one stood, and saves it in `web/art`. People need a see-through or plain background. A replaced person stops blinking until a matching `-blink` picture is added.
 
 The pictures now in the game were made in Gemini by the project owner and placed with this tool, so `art/draw.py` would draw over them. Only the blurry photo and the girl are still drawn by it. She is hidden until her new pictures arrive: add `'girl'` to `players` in `web/places.js`. Shehan's neutral face is a copy of his grin until its own picture arrives.
+
+## The player's own names
+
+After the first screen the player can change their name, a friend's name and their village, or just tap on. `asks` in `web/text.si.js` lists the questions and the ready-made names, and each one is a `VAR` in the story file. To ask for something else, add a `VAR`, use it in a line as `{thing}`, and add it to `asks`. Never join a Sinhala ending to a name; `npm test` checks this. The names are saved only on the phone.

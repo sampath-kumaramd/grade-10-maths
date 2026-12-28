@@ -3,6 +3,7 @@ import { places, players, usual, swings } from './places.js';
 import { names, t } from './text.si.js';
 import { toys } from './toys.js';
 import { endPage } from './end.js';
+import { askNames } from './names.js';
 
 const $ = id => document.getElementById(id), GOAL = 4500, SAVE = 'rs1000.save';
 const colours = { AMMA: '#0f8f70', THATHTHA: '#d9641a', SHEHAN: '#e81566', SIRIPALA: '#2d5bc4', YOU: '#6a35d5' };
@@ -88,7 +89,7 @@ function show(text, tags, isNew) {
   hud(); $('panel').hidden = true;
   $('say').hidden = onPhone; $('next').ariaLabel = t.next;
   if (!onPhone) {
-    $('name').textContent = names[who] ?? ''; $('name').style.setProperty('--c', colours[who] ?? '');
+    $('name').textContent = who === 'YOU' ? story.variablesState.player : names[who] ?? ''; $('name').style.setProperty('--c', colours[who] ?? '');
     $('words').replaceChildren(...words.split(' ').flatMap((w, i) => [Object.assign(el('span', { textContent: w }), { style: `animation-delay:${i * 45}ms` }), ' ']));
     const box = who && $('stage').querySelector(`[data-who=${who.toLowerCase()}]`); if (box) { box.classList.remove('talk'); void box.offsetWidth; box.classList.add('talk'); }
   }
@@ -122,10 +123,14 @@ function tap(e) {
   if (busy) return; next();
 }
 $('game').addEventListener('click', tap);
-addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !e.target.closest('button')) { e.preventDefault(); tap(); } });
+addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !e.target.closest('button,input')) { e.preventDefault(); tap(); } });
 
 // ---------- first screen ----------
-function begin(who) { player = who; story = new inkjs.Story(chapter); view = fresh(); picked = undoState = null; open(); next(); }
+function begin(who) { $('game').dataset.screen = 'names'; askNames({ panel: $('panel'), who, done: mine => start(who, mine) }); }
+function start(who, mine) {
+  player = who; story = new inkjs.Story(chapter); for (const k in mine) story.variablesState[k] = mine[k];
+  view = fresh(); picked = undoState = null; open(); next();
+}
 function open() { $('panel').hidden = true; $('panel').className = ''; $('hud').hidden = false; }
 function resume(s) { ({ player, view, picked, undoState } = s); story = new inkjs.Story(chapter); story.state.LoadJson(s.ink); open(); if (!story.canContinue && !story.currentChoices.length) { drawPlace(); finish(); } else show(lineNow(), tagsOf(story.currentTags), false); }
 function title() {

@@ -7,6 +7,12 @@
 // Tags on a line:   #bg:place  #cast:who,who  #mood:who=face  #day:1  #title:words  #money  #phone / #phoneoff  #photo  #toy:name
 // Tags on a choice: #sub:small print  #art:picture  #pt:hidden score 0-2  #key:name for the answer page
 
+// Names the player can change on the first screen. {player}, {friend} and {village} put them in a line.
+// Never join a Sinhala ending to a name (not {player}ගේ or {village}ේ), because it goes wrong with other names. Use a separate word
+// after it, such as "{village} පැත්තේ", or a comma.
+VAR player = "කසුන්"
+VAR friend = "ෆාසිල්"
+VAR village = "කොලොන්ගොල්ල"
 VAR cash = 1000
 VAR lanterns = 0
 VAR score = 0
@@ -18,16 +24,16 @@ VAR score = 0
 රෑ 11.40යි. ඔයා බෙඩ්ෂීට් එක අස්සේ ෆෝන් එකෙන් ගේම් එකක් ගහනවා. තව එක ලයිෆ් එකයි ඉතුරු. #bg:bedroom #cast:you
 // Suddenly a message arrives.
 එකපාරටම මැසේජ් එකක් එනවා. #mood:you=surprised #buzz
-// Don't block me. This is you. Fifteen years from now.
-UNKNOWN: මාව බ්ලොක් කරන්න එපා. මේ ඔයාමයි. අවුරුදු පහළොවකට පස්සේ. #phone
+// <player>, don't block me. This is you. Fifteen years from now.
+UNKNOWN: {player}, මාව බ්ලොක් කරන්න එපා. මේ ඔයාමයි. අවුරුදු පහළොවකට පස්සේ. #phone
 // I'm sending a photo of our life. It's blurry, because you haven't decided it yet.
 UNKNOWN: අපේ ජීවිතේ ෆොටෝ එකක් එවනවා. ඒක බොඳයි. ඔයා තාම ඒක තීරණය කරලා නෑනේ. #photo
 // Someone is standing in front of a building. You can't see the face. A shop? A campus? A house? You can't tell.
 කවුදෝ බිල්ඩිමක් ඉස්සරහ හිටගෙන ඉන්නවා. මූණ පේන්නේ නෑ. කඩයක්ද, කැම්පස් එකක්ද, ගෙයක්ද? කියන්න බෑ.
-// Fazil, is this you? Nice try!
-YOU: ෆාසිල්, මේ ඔයා නේද? හොඳ ට්‍රයි එකක්! #phoneoff #mood:you=grin
-// Fazil is asleep. Go to the kitchen. Quietly.
-UNKNOWN: ෆාසිල් නිදි. කුස්සියට යන්න. හෙමින්. #phone
+// <friend>, is this you? Nice try!
+YOU: {friend}, මේ ඔයා නේද? හොඳ ට්‍රයි එකක්! #phoneoff #mood:you=grin
+// <friend> is asleep. Go to the kitchen. Quietly.
+UNKNOWN: {friend} නිදි. කුස්සියට යන්න. හෙමින්. #phone
 // Thaththa is sitting with a letter in his hand. Amma counts the money. Then she counts it again.
 තාත්තා ලියුමක් අතේ තියාගෙන ඉන්නවා. අම්මා සල්ලි ගණන් කරනවා. ආයෙත් මුල ඉඳන් ගණන් කරනවා. #phoneoff #bg:kitchen #cast:amma,thaththa #mood:thaththa=worried
 // We are still Rs. 4,500 short.
@@ -45,14 +51,14 @@ UNKNOWN: අපේ කතාව පටන් ගන්නේ ඔය කවරෙ
 -> envelope
 
 === envelope ===
-// Every house in Kolongolla hangs a lantern at Vesak. But half of them have no time to make one.
-වෙසක් එකට කොලොන්ගොල්ලේ හැම ගෙදරකම කූඩුවක් එල්ලනවා. ඒත් බාගයකට විතර ඒවා හදන්න වෙලාවක් නෑ. #phoneoff #bg:shop #cast:siripala,shehan #day:1 #title:කවරය
+// Every house around <village> hangs a lantern at Vesak. But half of them have no time to make one.
+වෙසක් එකට {village} පැත්තේ හැම ගෙදරකම කූඩුවක් එල්ලනවා. ඒත් බාගයකට විතර ඒවා හදන්න වෙලාවක් නෑ. #phoneoff #bg:shop #cast:siripala,shehan #day:1 #title:කවරය
 // Before school you run to Siripala Mama's bookshop.
 ඉස්කෝලෙ යන්න කලින් ඔයා සිරිපාල මාමගේ පොත් කඩේට දුවනවා.
 // Making lanterns out of paper? What is this, 1995?
 SHEHAN: කඩදාසිවලින් කූඩු හදනවා? මේ මොකක්ද, 1995 ද? #mood:shehan=grin
-// Buy my plastic lanterns and resell them. Twenty percent off, only for you.
-SHEHAN: මගේ ප්ලාස්ටික් කූඩු අරන් විකුණන්න. ඔයාට විතරක් 20%ක් අඩුයි. #mood:shehan=grin
+// Come on <player>, buy my plastic lanterns and resell them. Twenty percent off, only for you.
+SHEHAN: හරි {player}, මගේ ප්ලාස්ටික් කූඩු අරන් විකුණන්න. ඔයාට විතරක් 20%ක් අඩුයි. #mood:shehan=grin
 // Siripala Mama says nothing. He puts the packs on the counter and watches you.
 සිරිපාල මාමා මුකුත් කියන්නේ නෑ. පැකට් ටික කවුන්ටරේ උඩින් තියලා ඔයා දිහා බලන් ඉන්නවා. #mood:shehan=neutral
 // What do you buy? You can pick only one.
@@ -62,15 +68,15 @@ SHEHAN: මගේ ප්ලාස්ටික් කූඩු අරන් ව�
     ~ cash -= 720
     ~ lanterns = 8
     ~ score += 1
-    // People who are scared buy small packs. But you came. That's something.
-    SIRIPALA: පොඩි පැකට් ගන්නේ බය මිනිස්සු. ඒත් ඔයා ආවනේ. ඒකත් ලොකු දෙයක්. #mood:shehan=sad
+    // <player>, people who are scared buy small packs. But you came. That's something.
+    SIRIPALA: {player}, පොඩි පැකට් ගන්නේ බය මිනිස්සු. ඒත් ඔයා ආවනේ. ඒකත් ලොකු දෙයක්. #mood:shehan=sad
 // One big pack. Rs. 800 / makes 10 lanterns
 + [ලොකු පැකට් 1ක් #sub:රු. 800යි. කූඩු 10ක් හදන්න පුළුවන්. #art:bigpack #pt:2 #key:big]
     ~ cash -= 800
     ~ lanterns = 10
     ~ score += 2
-    // You looked at the lantern, not at the pack.
-    SIRIPALA: ඔයා බැලුවේ පැකට් එක දිහා නෙවෙයි. කූඩුව දිහා. #mood:siripala=happy #mood:shehan=sad
+    // <player>, you looked at the lantern, not at the pack.
+    SIRIPALA: {player}, ඔයා බැලුවේ පැකට් එක දිහා නෙවෙයි. කූඩුව දිහා. #mood:siripala=happy #mood:shehan=sad
     // Siripala Mama puts a roll of thread in your bag, for free.
     සිරිපාල මාමා නූල් රෝලකුත් නිකම්ම ඔයාගේ බෑග් එකට දානවා. #mood:siripala=happy
 // Eight plastic lanterns. One is Rs. 150 / 20% off that
@@ -81,6 +87,6 @@ SHEHAN: මගේ ප්ලාස්ටික් කූඩු අරන් ව�
     ෂෙහාන් හිනා වෙවී සල්ලි දෙපාරක් ගණන් කරනවා. #mood:shehan=grin
     // You look in your pocket. There is only enough left for the bus.
     ඔයා සාක්කුව බලනවා. බස් එකට යන්න විතරයි ඉතුරු. #mood:shehan=grin
-- // Good. The first decision is made. It can't be deleted from the photo now.
-UNKNOWN: හොඳයි. පළවෙනි තීරණේ ගත්තා. දැන් ඒක ෆොටෝ එකෙන් මකන්න බෑ. #phone
+- // Good, <player>. The first decision is made. It can't be deleted from the photo now.
+UNKNOWN: හොඳයි, {player}. පළවෙනි තීරණේ ගත්තා. දැන් ඒක ෆොටෝ එකෙන් මකන්න බෑ. #phone
 -> END
