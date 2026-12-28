@@ -1,7 +1,7 @@
 // The game: reads the story one line at a time and shows it. It knows nothing about Chapter 1 itself.
 import { places, players, usual, faces, swings } from './places.js';
 import { names, t } from './text.si.js';
-import { toys } from './toys.js';
+import { toys, goodsAt } from './toys.js';
 import { endPage } from './end.js';
 import { askNames } from './names.js';
 
@@ -98,6 +98,9 @@ function show(text, tags, isNew) {
     $('name').textContent = who === 'YOU' ? story.variablesState.player : names[who] ?? ''; $('name').style.setProperty('--c', colours[who] ?? '');
     $('words').replaceChildren(...words.split(' ').flatMap((w, i) => [Object.assign(el('span', { textContent: w }), { style: `animation-delay:${i * 45}ms` }), ' ']));
     const box = who && $('stage').querySelector(`[data-who=${who.toLowerCase()}]`); if (box) { box.classList.remove('talk'); void box.offsetWidth; box.classList.add('talk'); }
+  }
+  if (view.bg === 'shop' && (has('show') || !picked)) for (const [name, layer] of Object.entries(goodsAt)) { // light up what is being talked about
+    const i = $('stage').querySelector(`[data-layer="${layer}"]`); i.classList.toggle('dim', !!has('show') && has('show') !== name); i.classList.toggle('pop', has('show') === name);
   }
   if (has('buzz')) { $('stage').classList.add('shake'); setTimeout(() => $('stage').classList.remove('shake'), 800); }
   if (isNew && has('title')) { $('card').replaceChildren(el('span', { textContent: t.day(view.day) }), el('b', { textContent: has('title') })); $('card').classList.remove('on'); void $('card').offsetWidth; $('card').classList.add('on'); hold(1500); }

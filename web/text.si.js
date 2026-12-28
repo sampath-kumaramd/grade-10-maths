@@ -3,18 +3,18 @@ export const names = {
   UNKNOWN: 'නොදන්න නම්බරයක්', YOU: 'ඔයා', AMMA: 'අම්මා', THATHTHA: 'තාත්තා', SHEHAN: 'ෂෙහාන්', SIRIPALA: 'සිරිපාල මාමා',
 };
 export const t = {
-  game: 'රුපියල් දාහේ කතාව', who: 'ඔයා කවුද?', boy: 'මල්ලි', girl: 'නංගි', start: 'පටන් ගමු', namesTitle: 'කතාව ඔයාගේ කරගමු', namesNote: 'මේ නම් තියෙන්නේ මේ ෆෝන් එකේ විතරයි.', namesGo: 'කතාවට යමු', resume: 'නැවතුණු තැනින් යමු', next: 'ඊළඟට',
+  game: 'රුපියල් දාහේ කතාව', who: 'ඔයා කවුද?', boy: 'මල්ලි', girl: 'නංගි', start: 'පටන් ගමු', namesTitle: 'කතාව ඔයාගේ කරගමු', namesNote: 'මේ නම් තියෙන්නේ මේ ෆෝන් එකේ විතරයි.', eg: n => 'උදා: ' + n, namesGo: 'කතාවට යමු', resume: 'නැවතුණු තැනින් යමු', next: 'ඊළඟට',
   rs: n => 'රු. ' + n.toLocaleString('en-US'), day: n => n + ' වෙනි දවස', goal: 'ඕනේ',
   openDrawer: 'ලාච්චුව අරින්න', openEnvelope: 'කවරය අරින්න',
   buy: 'මේක ගන්නවා', calc: 'ගණකය', close: 'වහන්න', now: 'දැන්',
   endTitle: 'පළවෙනි දවස ඉවරයි', lanterns: 'කූඩු', left: 'ඉතුරු සල්ලි', undo: 'තීරණේ වෙනස් කරන්න', undoNote: 'පුළුවන් එක පාරයි', sums: 'ගාණ බලමු', again: 'මුල ඉඳන්', more: 'මතු සම්බන්ධයි',
   sumsTitle: 'එක කූඩුවකට කීයක් ගියාද?', yours: 'ඔයා ගත්තේ', best: 'අඩුම වියදම', per: 'කූඩුවකට', soon: 'දෙවෙනි තීරණේ ළඟදීම!',
 };
-// The names a player can change, in the order they are asked. key is the VAR in the story file. The first pick is used if the box is left empty.
+// The names a player can type, in the order they are asked. key is the VAR in the story file. The hint shows in grey, and is used if the box is left empty.
 export const asks = [
-  { key: 'player', label: 'ඔයාගේ නම', picks: { boy: ['කසුන්', 'අෂ්ෆාක්', 'කවින්'], girl: ['සඳුනි', 'ෆාතිමා', 'කාව්‍යා'] } },
-  { key: 'friend', label: 'යාළුවාගේ නම', picks: ['ෆාසිල්', 'දිනුක', 'නෙත්මි'] },
-  { key: 'village', label: 'ගම / නගරය', picks: ['කොලොන්ගොල්ල', 'මාතර', 'යාපනය'] },
+  { key: 'player', label: 'ඔයාගේ නම', hint: { boy: 'කසුන්', girl: 'සඳුනි' } },
+  { key: 'friend', label: 'යාළුවාගේ නම', hint: 'ෆාසිල්' },
+  { key: 'village', label: 'ගම / නගරය', hint: 'කොලොන්ගොල්ල' },
 ];
 // The answer page: the working for each choice in the bookshop.
 export const sums = [
